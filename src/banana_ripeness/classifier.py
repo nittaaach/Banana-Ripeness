@@ -38,9 +38,10 @@ def classify_with_details(
     mean_v = features.get("mean_v", 0.0)
 
     # 1. Check Unripe (Mentah)
-    if r_green >= c_cfg.green_ratio_unripe or (mean_h >= c_cfg.hue_green_max and r_yellow < 0.30):
+    # Harus memiliki rasio hijau yang signifikan (r_green >= 0.15) agar tidak salah deteksi
+    if r_green >= c_cfg.green_ratio_unripe or (mean_h >= c_cfg.hue_green_max and r_green >= 0.15 and r_yellow < 0.30):
         return "Mentah", {
-            "rule": "ratio_green >= green_ratio_unripe or dominant green hue",
+            "rule": "ratio_green >= green_ratio_unripe or dominant green hue (with significant green)",
             "threshold": c_cfg.green_ratio_unripe,
             "value": r_green,
         }
