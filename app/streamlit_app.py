@@ -218,14 +218,14 @@ with tab1:
             badge_html = get_badge_html(res.label)
             st.markdown(f"<div style='margin-bottom: 8px;'>Status Kematangan: {badge_html}</div>", unsafe_allow_html=True)
             
-            st.markdown(
-                f"""<div class="telemetry-card">
-                ⚡ <b>Waktu Komputasi:</b> {exec_ms:.1f} ms &nbsp;|&nbsp; 
-                🖥️ <b>Akselerasi:</b> OpenCV OpenCL (GPU) {'Aktif ✅' if res.gpu_accelerated else 'Fallback CPU'} &nbsp;|&nbsp;
-                📐 <b>Resolusi Input:</b> 600×600 px
-                </div>""",
-                unsafe_allow_html=True,
-            )
+            # st.markdown(
+            #     f"""<div class="telemetry-card">
+            #     ⚡ <b>Waktu Komputasi:</b> {exec_ms:.1f} ms &nbsp;|&nbsp; 
+            #     🖥️ <b>Akselerasi:</b> OpenCV OpenCL (GPU) {'Aktif ✅' if res.gpu_accelerated else 'Fallback CPU'} &nbsp;|&nbsp;
+            #     📐 <b>Resolusi Input:</b> 600×600 px
+            #     </div>""",
+            #     unsafe_allow_html=True,
+            # )
 
             if meta.get("label"):
                 match_icon = "✅ Sesuai Ground Truth" if meta["label"] == res.label else "❌ Berbeda dari Ground Truth"
@@ -302,44 +302,44 @@ with tab1:
 
             # Actionable Recommendations Card
             st.markdown('<div class="insight-card">', unsafe_allow_html=True)
-            st.markdown("#### 💡 Rekomendasi Pemanfaatan & Tindakan")
+            st.markdown("#### Rekomendasi Pemanfaatan & Tindakan")
             if res.label == "Mentah":
                 st.markdown(
                     """
-                    * **⏳ Estimasi Siap Konsumsi:** 3–5 hari ke depan pada suhu ruang ($20\text{--}25^\circ\text{C}$).
-                    * **📦 Cara Penyimpanan:** Simpan di area sejuk dan berventilasi. Hindari lemari es untuk mencegah *chilling injury*.
-                    * **🍽️ Potensi Pemanfaatan:** Sangat cocok untuk diolah menjadi keripik pisang gurih atau disimpan hingga matang alami.
+                    * **Estimasi Siap Konsumsi:** 3–5 hari ke depan pada suhu ruang ($20\text{--}25^\circ\text{C}$).
+                    * **Cara Penyimpanan:** Simpan di area sejuk dan berventilasi. Hindari lemari es untuk mencegah *chilling injury*.
+                    * **Potensi Pemanfaatan:** Sangat cocok untuk diolah menjadi keripik pisang gurih atau disimpan hingga matang alami.
                     """
                 )
             elif res.label == "Matang":
                 st.markdown(
                     """
-                    * **⏳ Estimasi Masa Simpan:** 2–3 hari dalam kondisi prima.
-                    * **📦 Cara Penyimpanan:** Jauhkan dari buah pelepas etilen tinggi (seperti apel) jika ingin memperlambat pematangan.
-                    * **🍽️ Potensi Pemanfaatan:** **Puncak kematangan terbaik.** Sangat lezat dikonsumsi segar langsung sebagai buah meja.
+                    * **Estimasi Masa Simpan:** 2–3 hari dalam kondisi prima.
+                    * **Cara Penyimpanan:** Jauhkan dari buah pelepas etilen tinggi (seperti apel) jika ingin memperlambat pematangan.
+                    * **Potensi Pemanfaatan:** **Puncak kematangan terbaik.** Sangat lezat dikonsumsi segar langsung sebagai buah meja.
                     """
                 )
             elif res.label == "Terlalu Matang":
                 st.markdown(
                     """
-                    * **⏳ Estimasi Masa Simpan:** 1–2 hari sebelum dekomposisi lanjut.
-                    * **📦 Cara Penyimpanan:** Simpan di chiller lemari es untuk menghambat pembusukan atau kupas lalu bekukan.
-                    * **🍽️ Potensi Pemanfaatan:** Kandungan gula sangat tinggi dan aroma harum kuat. Sangat ideal untuk bahan olahan: **pisang goreng, bolu pisang (*banana bread*), kolak, atau smoothie**.
+                    * **Estimasi Masa Simpan:** 1–2 hari sebelum dekomposisi lanjut.
+                    * **Cara Penyimpanan:** Simpan di chiller lemari es untuk menghambat pembusukan atau kupas lalu bekukan.
+                    * **Potensi Pemanfaatan:** Kandungan gula sangat tinggi dan aroma harum kuat. Sangat ideal untuk bahan olahan: **pisang goreng, bolu pisang (*banana bread*), kolak, atau smoothie**.
                     """
                 )
             else:  # Busuk
                 st.markdown(
                     """
-                    * **⚠️ Status Kelayakan:** **TIDAK LAYAK KONSUMSI.**
-                    * **📦 Tindakan:** Segera pisahkan dan buang agar spora jamur dan gas etilen tidak memicu pembusukan buah lain di sekitarnya.
-                    * **🌱 Potensi Pemanfaatan:** Sangat baik dialihkan menjadi bahan pupuk kompos organik bernutrisi kalium tinggi.
+                    * **Status Kelayakan:** **TIDAK LAYAK KONSUMSI.**
+                    * **Tindakan:** Segera pisahkan dan buang agar spora jamur dan gas etilen tidak memicu pembusukan buah lain di sekitarnya.
+                    * **Potensi Pemanfaatan:** Sangat baik dialihkan menjadi bahan pupuk kompos organik bernutrisi kalium tinggi.
                     """
                 )
             st.markdown("</div>", unsafe_allow_html=True)
 
             # Download Center for this image
             st.write("---")
-            st.write("**📥 Pusat Unduhan Hasil Citra Ini:**")
+            st.write("**Pusat Unduhan Hasil Citra Ini:**")
             dl_col1, dl_col2, dl_col3 = st.columns(3)
 
             # 1. Download Final Mask PNG
@@ -394,7 +394,7 @@ with tab1:
 # -------------------------------------------------------------
 with tab2:
     st.subheader("Evaluasi Seluruh Dataset Uji terhadap Ground Truth")
-    if st.button("🚀 Jalankan Evaluasi Batch Sekarang", type="primary"):
+    if st.button("Jalankan Evaluasi Batch Sekarang", type="primary"):
         with st.spinner("Memproses seluruh dataset dan menghitung metrik IoU..."):
             raw_dir = Path("Data/Raw").resolve()
             gt_dir = Path("Data/ground_truth").resolve()
@@ -428,9 +428,18 @@ with tab2:
                 labels = ["Mentah", "Matang", "Terlalu Matang", "Busuk"]
                 cm_raw = summary.get("confusion_matrix", np.zeros((4, 4), dtype=int))
                 cm_matrix = np.array(cm_raw, dtype=int)
-                
+
+                # Persentase per baris (per label sebenarnya) = proporsi prediksi untuk tiap kelas aktual
+                row_sums = cm_matrix.sum(axis=1, keepdims=True)
+                cm_pct = np.divide(
+                    cm_matrix.astype(float) * 100.0,
+                    row_sums,
+                    out=np.zeros_like(cm_matrix, dtype=float),
+                    where=row_sums != 0,
+                )
+
                 fig_cm, ax_cm = plt.subplots(figsize=(4.2, 3.8))
-                im = ax_cm.imshow(cm_matrix, cmap="Blues", interpolation="nearest")
+                im = ax_cm.imshow(cm_pct, cmap="Blues", interpolation="nearest", vmin=0, vmax=100)
                 ax_cm.set_xticks(np.arange(len(labels)))
                 ax_cm.set_yticks(np.arange(len(labels)))
                 ax_cm.set_xticklabels(labels, rotation=45, ha="right", fontsize=8)
@@ -438,15 +447,27 @@ with tab2:
                 ax_cm.set_xlabel("Prediksi Sistem", fontweight="bold", fontsize=9)
                 ax_cm.set_ylabel("Label Sebenarnya", fontweight="bold", fontsize=9)
                 
-                # Annotate values inside cells
+                # Annotate values inside cells: jumlah + persentase
                 for i in range(len(labels)):
                     for j in range(len(labels)):
                         val = int(cm_matrix[i, j])
-                        ax_cm.text(j, i, str(val), ha="center", va="center", color="white" if val > 2 else "black", fontweight="bold")
-                
+                        pct = cm_pct[i, j]
+                        ax_cm.text(
+                            j, i, f"{val}\n({pct:.1f}%)",
+                            ha="center", va="center",
+                            color="white" if pct > 50 else "black",
+                            fontweight="bold", fontsize=8,
+                        )
+
+                cbar = fig_cm.colorbar(im, ax=ax_cm, fraction=0.046, pad=0.04)
+                cbar.set_label("Persentase (%)", fontsize=8)
+                cbar.ax.tick_params(labelsize=7)
+
                 plt.tight_layout()
                 st.pyplot(fig_cm)
                 plt.close(fig_cm)
+
+                st.caption("Persentase dihitung per baris: proporsi citra dari tiap label sebenarnya yang diprediksi ke masing-masing kelas.")
 
             with c_cm2:
                 st.write("### Performa Antar Model Perangkat Kamera")
@@ -471,6 +492,19 @@ with tab2:
                         "Success Rate (%)": round(c_s["success_rate"] * 100, 1) if c_s["success_rate"] is not None else None,
                     })
                 st.dataframe(pd.DataFrame(cond_records), use_container_width=True)
+
+            # Tabel Confusion Matrix (Persentase) - lebar penuh
+            st.write("### Confusion Matrix dalam Persentase (%)")
+            df_cm_pct = pd.DataFrame(
+                np.round(cm_pct, 1),
+                index=[f"Aktual: {l}" for l in labels],
+                columns=[f"Pred: {l}" for l in labels],
+            )
+            st.dataframe(
+                df_cm_pct.style.format("{:.1f}%"),
+                use_container_width=True,
+                height=(len(labels) + 1) * 35 + 3,
+            )
 
             st.write("### Rincian Lengkap Seluruh 16 Citra")
             st.dataframe(df[["filename", "device", "true_label", "pred_label", "iou", "dice", "label_match", "ratio_green", "ratio_yellow", "ratio_brown"]], use_container_width=True)
